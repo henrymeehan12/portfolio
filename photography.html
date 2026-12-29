@@ -1,324 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Photography — Henry Meehan</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="portfolio.css">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: #0a0a0a; color: #e8e8e8; font-family: 'Inter', sans-serif; overflow: hidden; }
-    nav a { transition: color 0.2s; }
-
-    .snap-wrap {
-      height: calc(100vh - 57px);
-      margin-top: 57px;
-      overflow-y: scroll;
-      scroll-snap-type: y mandatory;
-    }
-    .chapter-panel {
-      scroll-snap-align: start;
-      height: calc(100vh - 57px);
-      position: relative;
-      background-size: cover;
-      background-position: center;
-      display: flex;
-      align-items: flex-end;
-    }
-    .panel-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(10,10,10,0.88) 0%, rgba(10,10,10,0.2) 55%, rgba(10,10,10,0.0) 100%);
-    }
-    .panel-content {
-      position: relative;
-      z-index: 10;
-      padding: 3rem 4rem;
-      width: 100%;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-    }
-    .panel-left { max-width: 600px; }
-    .chapter-num { font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: #d4a853; margin-bottom: 0.6rem; }
-    .chapter-title { font-size: 3rem; font-weight: 300; line-height: 1.1; margin-bottom: 0.75rem; }
-    .chapter-teaser { color: #bbb; font-size: 0.875rem; line-height: 1.7; font-weight: 300; max-width: 480px; margin-bottom: 1.5rem; }
-    .read-link {
-      display: inline-block;
-      border: 1px solid rgba(212,168,83,0.5);
-      color: #d4a853;
-      padding: 0.6rem 1.5rem;
-      text-decoration: none;
-      font-size: 0.75rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      transition: all 0.2s;
-    }
-    .read-link:hover { background: #d4a853; color: #0a0a0a; border-color: #d4a853; }
-    .panel-right { text-align: right; color: #444; font-size: 0.75rem; letter-spacing: 0.1em; line-height: 1.8; }
-    .scroll-hint {
-      position: fixed;
-      bottom: 2rem;
-      left: 2rem;
-      color: #333;
-      font-size: 0.65rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      z-index: 20;
-      writing-mode: vertical-rl;
-      pointer-events: none;
-    }
-    #panel-counter {
-      font-size: 0.7rem;
-      letter-spacing: 0.15em;
-      color: #555;
-      display: block;
-      margin-top: 1rem;
-    }
-
-  @media (max-width: 768px) {
-    .panel-content { padding: 1.5rem 1.25rem !important; }
-    .chapter-title { font-size: 1.75rem !important; }
-    .panel-right { display: none !important; }
-    .chapter-teaser { font-size: 0.8rem !important; }
-    .read-link { padding: 0.5rem 1.1rem; font-size: 0.7rem; }
-    /* Exhibited panel padding */
-    .chapter-panel:first-child > [style*="padding:3rem 4rem"] {
-      padding: 2rem 1.25rem !important;
-    }
-  }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photography | Henry Meehan</title>
+<meta name="description" content="Travel, wildlife and fly fishing photography by Henry Meehan: Kenya, New Zealand, Vietnam, Japan, Montana and the American West.">
+<meta property="og:title" content="Photography | Henry Meehan"><meta property="og:description" content="Travel, wildlife and fly fishing photography by Henry Meehan: Kenya, New Zealand, Vietnam, Japan, Montana and the American West."><meta property="og:type" content="website"><meta property="og:image" content="https://henrymeehan.netlify.app/img/henry-in-the-shop.jpg">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-
-  <!-- Nav -->
-  <nav class="fixed top-0 w-full z-50 px-6 py-4 flex items-center justify-between port-nav-dark" style="background: rgba(10,10,10,0.95); border-bottom: 1px solid #1a1a1a;">
-    <a href="index.html" style="font-size:0.875rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:#e8e8e8;text-decoration:none;">Henry Meehan</a>
-    <button class="port-hamburger" id="port-hamburger" aria-label="Open menu">
-      <span></span><span></span><span></span>
-    </button>
-    <div class="flex gap-8 text-sm">
-      <a href="photography.html" style="text-decoration:none;color:#d4a853;">Photography</a>
-      <a href="design.html" style="text-decoration:none;color:#999;" onmouseover="this.style.color='#d4a853'" onmouseout="this.style.color='#999'">Design</a>
-      <a href="about.html" style="text-decoration:none;color:#999;" onmouseover="this.style.color='#d4a853'" onmouseout="this.style.color='#999'">About</a>
-      <a href="contact.html" style="text-decoration:none;color:#999;" onmouseover="this.style.color='#d4a853'" onmouseout="this.style.color='#999'">Contact</a>
-    </div>
-    <div class="port-nav-dropdown" id="port-nav-links">
-      <a href="photography.html" style="color:#d4a853;">Photography</a>
-      <a href="design.html">Design</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-    </div>
-  </nav>
-
-  <div class="scroll-hint">Scroll</div>
-
-  <div class="snap-wrap" id="snap-wrap">
-
-    <!-- 00 Exhibited -->
-    <div class="chapter-panel" style="background:#0a0a0a; align-items:center; justify-content:center;">
-      <div style="position:relative;z-index:10;padding:3rem 4rem;width:100%;max-width:860px;margin:0 auto;">
-        <div style="font-family:'Inter',sans-serif;font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:#d4a853;margin-bottom:2.5rem;">Exhibited</div>
-        <div style="font-family:'Inter',sans-serif;font-weight:300;">
-          <table style="border-collapse:collapse;width:100%;">
-            <tbody>
-              <tr style="border-bottom:1px solid #1a1a1a;">
-                <td style="padding:0.7rem 0;font-size:0.82rem;color:#ccc;width:55%;">Shiprock, New Mexico</td>
-                <td style="padding:0.7rem 0;font-size:0.75rem;color:#555;text-align:right;">Modeka Gallery · Manila</td>
-              </tr>
-              <tr style="border-bottom:1px solid #1a1a1a;">
-                <td style="padding:0.7rem 0;font-size:0.82rem;color:#ccc;">Shiprock, New Mexico</td>
-                <td style="padding:0.7rem 0;font-size:0.75rem;color:#555;text-align:right;">FotoZA Gallery · Johannesburg</td>
-              </tr>
-              <tr style="border-bottom:1px solid #1a1a1a;">
-                <td style="padding:0.7rem 0;font-size:0.82rem;color:#ccc;">Shiprock, New Mexico</td>
-                <td style="padding:0.7rem 0;font-size:0.75rem;color:#555;text-align:right;">SPACE Art Gallery · Philadelphia</td>
-              </tr>
-              <tr style="border-bottom:1px solid #1a1a1a;">
-                <td style="padding:0.7rem 0;font-size:0.82rem;color:#ccc;">Ha Giang, Vietnam</td>
-                <td style="padding:0.7rem 0;font-size:0.75rem;color:#555;text-align:right;">Sparks Gallery · San Diego &nbsp;<span style="color:#d4a853;font-size:0.65rem;letter-spacing:0.1em;">Photographer of the Year</span></td>
-              </tr>
-              <tr style="border-bottom:1px solid #1a1a1a;">
-                <td style="padding:0.7rem 0;font-size:0.82rem;color:#ccc;">Masai Mara, Kenya</td>
-                <td style="padding:0.7rem 0;font-size:0.75rem;color:#555;text-align:right;">6×6 Centre For Photography · Limassol</td>
-              </tr>
-              <tr style="border-bottom:1px solid #1a1a1a;">
-                <td style="padding:0.7rem 0;font-size:0.82rem;color:#ccc;">Masai Mara, Kenya</td>
-                <td style="padding:0.7rem 0;font-size:0.75rem;color:#555;text-align:right;">Bridgeport Art Center · Chicago</td>
-              </tr>
-              <tr style="border-bottom:1px solid #1a1a1a;">
-                <td style="padding:0.7rem 0;font-size:0.82rem;color:#ccc;">Tokyo</td>
-                <td style="padding:0.7rem 0;font-size:0.75rem;color:#555;text-align:right;">SPACE Art Gallery · Philadelphia</td>
-              </tr>
-              <tr style="border-bottom:1px solid #1a1a1a;">
-                <td style="padding:0.7rem 0;font-size:0.82rem;color:#ccc;">Mesa Verde, Colorado</td>
-                <td style="padding:0.7rem 0;font-size:0.75rem;color:#555;text-align:right;">Valid World Hall · Barcelona</td>
-              </tr>
-              <tr style="border-bottom:1px solid #1a1a1a;">
-                <td style="padding:0.7rem 0;font-size:0.82rem;color:#ccc;">Moab, Utah</td>
-                <td style="padding:0.7rem 0;font-size:0.75rem;color:#555;text-align:right;">Valid World Hall · Barcelona</td>
-              </tr>
-              <tr style="border-bottom:1px solid #1a1a1a;">
-                <td style="padding:0.7rem 0;font-size:0.82rem;color:#ccc;">Chiang Mai, Thailand</td>
-                <td style="padding:0.7rem 0;font-size:0.75rem;color:#555;text-align:right;">The Coningsby Gallery · London</td>
-              </tr>
-              <tr style="border-bottom:1px solid #1a1a1a;">
-                <td style="padding:0.7rem 0;font-size:0.82rem;color:#ccc;">Nom Lod Cave, Northern Thailand</td>
-                <td style="padding:0.7rem 0;font-size:0.75rem;color:#555;text-align:right;">Modeka Gallery · Manila</td>
-              </tr>
-              <tr style="border-bottom:1px solid #1a1a1a;">
-                <td style="padding:0.7rem 0;font-size:0.82rem;color:#ccc;">New Zealand</td>
-                <td style="padding:0.7rem 0;font-size:0.75rem;color:#555;text-align:right;">Digital Camera World · PhotoPlus Magazine &nbsp;<span style="color:#555;font-size:0.65rem;">Night Photography spotlight</span></td>
-              </tr>
-              <tr>
-                <td style="padding:0.7rem 0;font-size:0.82rem;color:#ccc;">Hokitika Gorge, New Zealand</td>
-                <td style="padding:0.7rem 0;font-size:0.75rem;color:#555;text-align:right;">Matca Space for Photography · Hanoi</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- 01 Montana -->
-    <div class="chapter-panel" style="background-image: url('photos/travel/file_641---3d921487-bedd-48dc-98a9-8bc955195295.jpg');">
-      <div class="panel-overlay"></div>
-      <div class="panel-content">
-        <div class="panel-left">
-          <div class="chapter-num">01 · Montana, 2019–2024</div>
-          <h2 class="chapter-title">Montana —<br>The Madison River</h2>
-          <p class="chapter-teaser">Six seasons guiding on the best trout river I know. And eventually, teaching kids to fish it for the first time.</p>
-          <a href="photography/montana.html" class="read-link">Open Chapter</a>
-        </div>
-        <div class="panel-right">
-          Montana · USA
-          <span id="panel-counter">2 / 9</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- 02 Wyoming -->
-    <div class="chapter-panel" style="background-image: url('photos/travel/file_611---b596e7fb-c82a-4813-a81c-304f2dcc72e2.jpg'); background-position: center 30%;">
-      <div class="panel-overlay"></div>
-      <div class="panel-content">
-        <div class="panel-left">
-          <div class="chapter-num">02 · Wyoming Backcountry</div>
-          <h2 class="chapter-title">Wyoming —<br>Yellowstone Drainage</h2>
-          <p class="chapter-teaser">We packed a raft in. Flooded meadows, grizzly tracks in the sand that morning, Yellowstone cutthroat in the headwaters.</p>
-          <a href="photography/wyoming.html" class="read-link">Open Chapter</a>
-        </div>
-        <div class="panel-right">Wyoming · USA</div>
-      </div>
-    </div>
-
-    <!-- 03 New Zealand -->
-    <div class="chapter-panel" style="background-image: url('photos/travel/file_61---78958b98-d757-4aaf-a92c-ef5356f72604.jpg');">
-      <div class="panel-overlay"></div>
-      <div class="panel-content">
-        <div class="panel-left">
-          <div class="chapter-num">03 · New Zealand, Early 2024</div>
-          <h2 class="chapter-title">New Zealand —<br>Back Country</h2>
-          <p class="chapter-teaser">First stop on a four-month trip. Back country rivers in the South Island — no trails, fish that had probably never seen a fly.</p>
-          <a href="photography/new-zealand.html" class="read-link">Open Chapter</a>
-        </div>
-        <div class="panel-right">South Island · NZ</div>
-      </div>
-    </div>
-
-    <!-- 04 SE Asia -->
-    <div class="chapter-panel" style="background-image: url('photos/travel/file_722---b9b9b9fc-79c7-45a4-885c-915e73f7ec9a.jpg'); background-position: center 40%;">
-      <div class="panel-overlay"></div>
-      <div class="panel-content">
-        <div class="panel-left">
-          <div class="chapter-num">04 · Fiji · SE Asia, 2024</div>
-          <h2 class="chapter-title">Ha Giang &amp;<br>Beyond</h2>
-          <p class="chapter-teaser">Offshore in Fiji. Singapore at night. The Ha Giang Loop in far northern Vietnam — and the family who waved us over to help hoe their corn.</p>
-          <a href="photography/southeast-asia.html" class="read-link">Open Chapter</a>
-        </div>
-        <div class="panel-right">Fiji · Vietnam · Singapore</div>
-      </div>
-    </div>
-
-    <!-- 05 Japan -->
-    <div class="chapter-panel" style="background-image: url('photos/travel/file_647---625409a9-00de-4433-803d-972d194a77af.jpg'); background-position: center 40%;">
-      <div class="panel-overlay"></div>
-      <div class="panel-content">
-        <div class="panel-left">
-          <div class="chapter-num">05 · Japan, April 2024</div>
-          <h2 class="chapter-title">Japan —<br>Attention</h2>
-          <p class="chapter-teaser">Japan rewards attention. Not the temples — though Fushimi Inari at dawn is everything — but the way Fuji appears between two buildings if you're looking at the right angle.</p>
-          <a href="photography/japan.html" class="read-link">Open Chapter</a>
-        </div>
-        <div class="panel-right">Japan · 2024</div>
-      </div>
-    </div>
-
-    <!-- 06 American West -->
-    <div class="chapter-panel" style="background-image: url('photos/travel/file_702---678a03b8-8588-4fa1-b21a-b51d0fb3050e.jpg');">
-      <div class="panel-overlay"></div>
-      <div class="panel-content">
-        <div class="panel-left">
-          <div class="chapter-num">06 · Nevada · Utah · Texas, October 2024</div>
-          <h2 class="chapter-title">American West —<br>Road Trip South</h2>
-          <p class="chapter-teaser">Drove from Montana back to Alabama in October. Bonneville Salt Flats. Corona Arch. Big Bend. Didn't hurry.</p>
-          <a href="photography/american-west.html" class="read-link">Open Chapter</a>
-        </div>
-        <div class="panel-right">Nevada · Utah · Texas</div>
-      </div>
-    </div>
-
-    <!-- 07 Kenya -->
-    <div class="chapter-panel" style="background-image: url('photos/travel/file_194---df4e6ada-e643-4620-91d5-9a29b1b7be13.jpg');">
-      <div class="panel-overlay"></div>
-      <div class="panel-content">
-        <div class="panel-left">
-          <div class="chapter-num">07 · Kenya, 2015</div>
-          <h2 class="chapter-title">Maasai Mara</h2>
-          <p class="chapter-teaser">I was 15. I spent time in the Mara learning under Peter Blackwell — a professional wildlife photographer and bush guide. He taught me what it means to wait for the right moment.</p>
-          <a href="photography/kenya.html" class="read-link">Open Chapter</a>
-        </div>
-        <div class="panel-right">Maasai Mara · Kenya</div>
-      </div>
-    </div>
-
-    <!-- 08 Gulf Coast -->
-    <div class="chapter-panel" style="background-image: url('photos/about/file_167---6f671b6f-f974-4218-91cb-8175019b046e.jpg'); background-position: center 30%;">
-      <div class="panel-overlay"></div>
-      <div class="panel-content">
-        <div class="panel-left">
-          <div class="chapter-num">08 · Alabama · Gulf of Mexico</div>
-          <h2 class="chapter-title">Gulf Coast &amp;<br>Home</h2>
-          <p class="chapter-teaser">Home water. Offshore for reef fish. Redfishing the flats on fly. The aurora in May 2024 from the lake shore.</p>
-          <a href="photography/gulf-coast.html" class="read-link">Open Chapter</a>
-        </div>
-        <div class="panel-right">Alabama · Gulf</div>
-      </div>
-    </div>
-
-  </div>
-
-  <script>
-    // Mobile nav
-    (function() {
-      const btn = document.getElementById('port-hamburger');
-      const links = document.getElementById('port-nav-links');
-      if (!btn || !links) return;
-      btn.addEventListener('click', () => {
-        links.classList.toggle('port-open');
-        btn.classList.toggle('port-open');
-      });
-    })();
-
-    const snapWrap = document.getElementById('snap-wrap');
-    const panels = document.querySelectorAll('.chapter-panel');
-    const counter = document.getElementById('panel-counter');
-    snapWrap.addEventListener('scroll', () => {
-      const idx = Math.round(snapWrap.scrollTop / snapWrap.clientHeight);
-      if (counter) counter.textContent = `${idx + 1} / ${panels.length}`;
-    });
-  </script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="w"><a class="brand" href="index.html">Henry Meehan</a><button id="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"><a href="cnc.html">CNC</a><a href="gibson-frethaus.html">Guitars</a><a href="robots.html">Robots</a><a href="design.html">Design</a><a href="photography.html" aria-current=page>Photography</a><a href="guiding.html">Fishing</a><a href="hookset.html">Hookset</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+<main id="main"><section class="cover"><picture><source media="(max-width:799px)" srcset="img/kenya-elephant.jpg"><img style="object-position:45% 50%" src="img/kenya-cheetah.jpg" srcset="img/kenya-cheetah-s.jpg 800w, img/kenya-cheetah.jpg 1280w" sizes="(max-width:820px) 92vw, 46vw" width="1280" height="999" alt="Cheetah walking through tall gold grass" class=cov></picture><h1 class="tag">Photography</h1></section><div class="w jump"><a href="#montana">Montana</a><a href="#wyoming">Wyoming</a><a href="#new-zealand">New Zealand</a><a href="#vietnam">Vietnam</a><a href="#japan">Japan</a><a href="#american-west">The American West</a><a href="#kenya">Kenya</a><a href="#home">Home water</a></div><section class="chap w" id="montana"><h2>Montana</h2><div class="just" style="--h:300px"><figure style="--r:1.501"><img src="img/montana-line-of-anglers.jpg" srcset="img/montana-line-of-anglers-s.jpg 800w, img/montana-line-of-anglers.jpg 1280w" sizes="(max-width:820px) 92vw, 46vw" width="1280" height="853" alt="Line of anglers walking through a green field with rods up" loading=lazy></figure>
+<figure style="--r:1.501"><img src="img/madison-dam.jpg" srcset="img/madison-dam-s.jpg 800w, img/madison-dam.jpg 1280w" sizes="(max-width:820px) 92vw, 46vw" width="1280" height="853" alt="Drift boat below the spillway of a dam" loading=lazy></figure>
+<figure style="--r:0.666"><img src="img/montana-fawn.jpg" srcset="img/montana-fawn-s.jpg 533w, img/montana-fawn.jpg 853w" sizes="(max-width:820px) 92vw, 46vw" width="853" height="1280" alt="Spotted fawn standing beside an angler rigging a rod" loading=lazy></figure>
+<figure style="--r:1.501"><img src="img/brown-trout.jpg" srcset="img/brown-trout-s.jpg 800w, img/brown-trout.jpg 1280w" sizes="(max-width:820px) 92vw, 46vw" width="1280" height="853" alt="Angler holding a brown trout above the water" loading=lazy></figure>
+<figure style="--r:0.666"><img src="img/montana-campfire.jpg" srcset="img/montana-campfire-s.jpg 533w, img/montana-campfire.jpg 853w" sizes="(max-width:820px) 92vw, 46vw" width="853" height="1280" alt="People around a campfire at night" loading=lazy></figure></div><div class="deep"><details><summary>The story</summary><div><p>I first went in 2017 for a trip, and went back every summer until 2024.</p></div></details></div></section><section class="chap w" id="wyoming"><h2>Wyoming</h2><div class="just" style="--h:300px"><figure style="--r:1.501"><img src="img/high-country-meadow.jpg" srcset="img/high-country-meadow-s.jpg 800w, img/high-country-meadow.jpg 1280w" sizes="(max-width:820px) 92vw, 46vw" width="1280" height="853" alt="Green meadow under granite peaks" loading=lazy></figure>
+<figure style="--r:0.750"><img src="img/wyoming-packing-in.jpg" srcset="img/wyoming-packing-in-s.jpg 600w, img/wyoming-packing-in.jpg 960w" sizes="(max-width:820px) 92vw, 46vw" width="960" height="1280" alt="Hiker with a loaded pack crossing a flooded meadow" loading=lazy></figure>
+<figure style="--r:0.750"><img src="img/grizzly-tracks.jpg" srcset="img/grizzly-tracks-s.jpg 600w, img/grizzly-tracks.jpg 960w" sizes="(max-width:820px) 92vw, 46vw" width="960" height="1280" alt="Grizzly bear tracks in wet sand" loading=lazy></figure></div><div class="deep"><details><summary>The story</summary><div><p>We hiked 26 miles for this one. The cutthroat were orange as a goldfish, and the hike out nearly killed us.</p></div></details></div></section><section class="chap w" id="new-zealand"><h2>New Zealand</h2><div class="just" style="--h:300px"><figure style="--r:2.000"><img src="img/nz-angler-empty-river.jpg" srcset="img/nz-angler-empty-river-s.jpg 800w, img/nz-angler-empty-river.jpg 1600w" sizes="(max-width:820px) 92vw, 46vw" width="1600" height="800" alt="One angler walking the bank of a wide, clear river under a mountain" loading=lazy></figure>
+<figure style="--r:1.501"><img src="img/nz-van-under-willow.jpg" srcset="img/nz-van-under-willow-s.jpg 800w, img/nz-van-under-willow.jpg 1600w" sizes="(max-width:820px) 92vw, 46vw" width="1600" height="1066" alt="Camper van parked under a willow in morning light" loading=lazy></figure>
+<figure style="--r:1.501"><img src="img/hokitika-gorge.jpg" srcset="img/hokitika-gorge-s.jpg 800w, img/hokitika-gorge.jpg 1280w" sizes="(max-width:820px) 92vw, 46vw" width="1280" height="853" alt="Bright turquoise river in Hokitika Gorge" loading=lazy></figure>
+<figure style="--r:1.501"><img src="img/nz-waterfall-walker.jpg" srcset="img/nz-waterfall-walker-s.jpg 800w, img/nz-waterfall-walker.jpg 1280w" sizes="(max-width:820px) 92vw, 46vw" width="1280" height="853" alt="Person walking along the lip of a wide low waterfall" loading=lazy></figure>
+<figure style="--r:1.497"><img src="img/nz-river-angler.jpg" srcset="img/nz-river-angler-s.jpg 800w, img/nz-river-angler.jpg 1280w" sizes="(max-width:820px) 92vw, 46vw" width="1280" height="855" alt="Angler with a pack looking onto a green river pool" loading=lazy></figure>
+<figure style="--r:1.501"><img src="img/nz-peak.jpg" srcset="img/nz-peak-s.jpg 800w, img/nz-peak.jpg 1280w" sizes="(max-width:820px) 92vw, 46vw" width="1280" height="853" alt="Snow-streaked mountain above forest" loading=lazy></figure>
+<figure style="--r:0.752"><img src="img/nz-valley-river.jpg" srcset="img/nz-valley-river-s.jpg 602w, img/nz-valley-river.jpg 963w" sizes="(max-width:820px) 92vw, 46vw" width="963" height="1280" alt="River running through a steep forested valley" loading=lazy></figure></div><div class="deep"><details><summary>The story</summary><div><p>I’d been planning this since my first summer in Montana. You carry everything in and sleep on the ground.</p></div></details></div></section><section class="chap w" id="vietnam"><h2>Vietnam and Singapore</h2><div class="just" style="--h:300px"><figure style="--r:1.497"><img src="img/ha-giang-road.jpg" srcset="img/ha-giang-road-s.jpg 800w, img/ha-giang-road.jpg 1280w" sizes="(max-width:820px) 92vw, 46vw" width="1280" height="855" alt="Narrow road winding through steep green hills" loading=lazy></figure>
+<figure style="--r:1.497"><img src="img/hanoi-train-street.jpg" srcset="img/hanoi-train-street-s.jpg 800w, img/hanoi-train-street.jpg 1280w" sizes="(max-width:820px) 92vw, 46vw" width="1280" height="855" alt="Lantern-lit cafes along the Hanoi train tracks at night" loading=lazy></figure>
+<figure style="--r:0.668"><img src="img/ha-giang-gorge.jpg" srcset="img/ha-giang-gorge-s.jpg 534w, img/ha-giang-gorge.jpg 855w" sizes="(max-width:820px) 92vw, 46vw" width="855" height="1280" alt="Green river between tall cliffs" loading=lazy></figure>
+<figure style="--r:1.497"><img src="img/hoeing-corn.jpg" srcset="img/hoeing-corn-s.jpg 800w, img/hoeing-corn.jpg 1280w" sizes="(max-width:820px) 92vw, 46vw" width="1280" height="855" alt="People hoeing rows of corn below mountains" loading=lazy></figure>
+<figure style="--r:1.497"><img src="img/ha-giang-motorbike.jpg" srcset="img/ha-giang-motorbike-s.jpg 800w, img/ha-giang-motorbike.jpg 1280w" sizes="(max-width:820px) 92vw, 46vw" width="1280" height="855" alt="Motorbike parked beside a dirt road" loading=lazy></figure>
+<figure style="--r:0.752"><img src="img/singapore-night.jpg" srcset="img/singapore-night-s.jpg 602w, img/singapore-night.jpg 963w" sizes="(max-width:820px) 92vw, 46vw" width="963" height="1280" alt="Marina Bay Sands lit up at night" loading=lazy></figure></div><div class="deep"><details><summary>The story</summary><div><p>The Ha Giang Loop is four days of mountain road in the far north. We stopped the bikes and a Hmong family waved us over to help hoe their corn. You don’t plan for a moment like that. You just say yes.</p></div></details></div></section><section class="chap w" id="japan"><h2>Japan</h2><div class="just" style="--h:300px"><figure style="--r:1.501"><img src="img/fushimi-inari.jpg" srcset="img/fushimi-inari-s.jpg 800w, img/fushimi-inari.jpg 1280w" sizes="(max-width:820px) 92vw, 46vw" width="1280" height="853" alt="Path through the orange torii gates at Fushimi Inari" loading=lazy></figure>
+<figure style="--r:1.497"><img src="img/nara-pagoda.jpg" srcset="img/nara-pagoda-s.jpg 800w, img/nara-pagoda.jpg 1280w" sizes="(max-width:820px) 92vw, 46vw" width="1280" height="855" alt="Pagoda silhouetted against bright clouds" loading=lazy></figure>
+<figure style="--r:0.668"><img src="img/nara-deer.jpg" srcset="img/nara-deer-s.jpg 534w, img/nara-deer.jpg 855w" sizes="(max-width:820px) 92vw, 46vw" width="855" height="1280" alt="Deer grazing in front of a pagoda" loading=lazy></figure>
+<figure style="--r:1.497"><img src="img/sushi-counter.jpg" srcset="img/sushi-counter-s.jpg 800w, img/sushi-counter.jpg 1280w" sizes="(max-width:820px) 92vw, 46vw" width="1280" height="855" alt="Sushi chef handing a piece across the counter" loading=lazy></figure>
+<figure style="--r:1.497"><img src="img/temple-timber.jpg" srcset="img/temple-timber-s.jpg 800w, img/temple-timber.jpg 1280w" sizes="(max-width:820px) 92vw, 46vw" width="1280" height="855" alt="Carved timber ceiling of a temple gate" loading=lazy></figure></div><div class="deep"><details><summary>The story</summary><div><p>Tokyo at 4 a.m., Fushimi Inari at dawn, and Kyoto in cherry blossom season.</p></div></details></div></section><section class="chap w" id="american-west"><h2>The American West</h2><div class="just" style="--h:300px"><figure style="--r:1.501"><img src="img/goblin-valley.jpg" srcset="img/goblin-valley-s.jpg 800w, img/goblin-valley.jpg 800w" sizes="(max-width:820px) 92vw, 46vw" width="800" height="533" alt="Red sandstone hoodoos at dusk" loading=lazy></figure>
+<figure style="--r:0.668"><img src="img/corona-arch.jpg" srcset="img/corona-arch-s.jpg 534w, img/corona-arch.jpg 855w" sizes="(max-width:820px) 92vw, 46vw" width="855" height="1280" alt="Sandstone arch against a deep blue sky" loading=lazy></figure>
+<figure style="--r:0.668"><img src="img/bonneville.jpg" srcset="img/bonneville-s.jpg 534w, img/bonneville.jpg 855w" sizes="(max-width:820px) 92vw, 46vw" width="855" height="1280" alt="Cracked white salt flats under a dark blue sky" loading=lazy></figure>
+<figure style="--r:1.501"><img src="img/camera-on-red-rock.jpg" srcset="img/camera-on-red-rock-s.jpg 800w, img/camera-on-red-rock.jpg 800w" sizes="(max-width:820px) 92vw, 46vw" width="800" height="533" alt="Person holding up a camera on top of a red rock" loading=lazy></figure></div><div class="deep"><details><summary>The story</summary><div><p>I drove home from Montana to Alabama in October and took the long way: Bonneville, Corona Arch and Big Bend.</p></div></details></div></section><section class="chap w" id="kenya"><h2>Maasai Mara, Kenya</h2><div class="just" style="--h:300px"><figure style="--r:1.494"><img src="img/kenya-lion-in-grass.jpg" srcset="img/kenya-lion-in-grass-s.jpg 800w, img/kenya-lion-in-grass.jpg 1600w" sizes="(max-width:820px) 92vw, 46vw" width="1600" height="1071" alt="Male lion standing in tall gold grass" loading=lazy></figure>
+<figure style="--r:1.281"><img src="img/kenya-cheetah.jpg" srcset="img/kenya-cheetah-s.jpg 800w, img/kenya-cheetah.jpg 1280w" sizes="(max-width:820px) 92vw, 46vw" width="1280" height="999" alt="Cheetah walking through tall gold grass" loading=lazy></figure>
+<figure style="--r:2.263"><img src="img/kenya-tree-and-herd.jpg" srcset="img/kenya-tree-and-herd-s.jpg 800w, img/kenya-tree-and-herd.jpg 1600w" sizes="(max-width:820px) 92vw, 46vw" width="1600" height="707" alt="A single tree above a wide herd on the plain" loading=lazy></figure>
+<figure style="--r:1.495"><img src="img/kenya-elephant.jpg" srcset="img/kenya-elephant-s.jpg 800w, img/kenya-elephant.jpg 1280w" sizes="(max-width:820px) 92vw, 46vw" width="1280" height="856" alt="Elephant face and tusks, close up" loading=lazy></figure>
+<figure style="--r:0.669"><img src="img/kenya-rhino.jpg" srcset="img/kenya-rhino-s.jpg 535w, img/kenya-rhino.jpg 856w" sizes="(max-width:820px) 92vw, 46vw" width="856" height="1280" alt="White rhino facing the camera" loading=lazy></figure>
+<figure style="--r:1.495"><img src="img/kenya-giraffe.jpg" srcset="img/kenya-giraffe-s.jpg 800w, img/kenya-giraffe.jpg 1280w" sizes="(max-width:820px) 92vw, 46vw" width="1280" height="856" alt="Giraffe beside a lone acacia" loading=lazy></figure>
+<figure style="--r:1.604"><img src="img/kenya-eagle.jpg" srcset="img/kenya-eagle-s.jpg 800w, img/kenya-eagle.jpg 1280w" sizes="(max-width:820px) 92vw, 46vw" width="1280" height="798" alt="Eagle in flight with wings raised" loading=lazy></figure>
+<figure style="--r:1.495"><img src="img/kenya-acacia.jpg" srcset="img/kenya-acacia-s.jpg 800w, img/kenya-acacia.jpg 1280w" sizes="(max-width:820px) 92vw, 46vw" width="1280" height="856" alt="Lions resting in the grass near an acacia" loading=lazy></figure></div><div class="deep"><details><summary>The story</summary><div><p>I was 15, learning from Peter Blackwell, a wildlife photographer and bush guide.</p></div></details></div></section><section class="chap w" id="home"><h2>Home water</h2><div class="just" style="--h:300px"><figure style="--r:1.497"><img src="img/aurora-lake.jpg" srcset="img/aurora-lake-s.jpg 800w, img/aurora-lake.jpg 1280w" sizes="(max-width:820px) 92vw, 46vw" width="1280" height="855" alt="Pink and green aurora over a lake" loading=lazy></figure></div><div class="deep"><details><summary>The story</summary><div><p>The aurora over Alabama in May 2024. I drove to the water and stayed until it faded.</p></div></details></div></section>
+<section class="band w" id="exhibited"><div class="deep"><details><summary>Where they’ve been shown</summary><div><p>Themed exhibitions through an online photography competition.</p><ul class="shows"><li><b>Shiprock, New Mexico</b><span>“Art of Photography”, The SPACE Art Gallery, Philadelphia</span></li><li><b>Maasai Mara, Kenya</b><span>“My Perfect Shot”, Bridgeport Art Center, Chicago</span></li><li><b>Chiang Mai, Thailand</b><span>“My Perfect Shot”, The Coningsby Gallery, London</span></li></ul></div></details></div></section><a class="next" href="guiding.html"><img style="object-position:50% 50%" src="img/sunset-boat.jpg" srcset="img/sunset-boat-s.jpg 800w, img/sunset-boat.jpg 1280w" sizes="(max-width:820px) 92vw, 46vw" width="1280" height="960" alt="" loading=lazy><b class="tag">Fly fishing</b><span>Next</span></a></main>
+<footer class="dark"><div class="w"><a class="hello" href="contact.html">Say hello</a><nav aria-label="Footer"><a href="cnc.html">CNC</a><a href="gibson-frethaus.html">Guitars</a><a href="robots.html">Robots</a><a href="design.html">Design</a><a href="photography.html">Photography</a><a href="guiding.html">Fishing</a><a href="hookset.html">Hookset</a><a href="about.html">About</a></nav><p>© 2026 Henry Meehan</p></div></footer>
+<script src="site.js" defer></script>
+<script>{const b=document.getElementById('menu'),n=document.getElementById('nav');b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu'})}</script>
 </body>
 </html>

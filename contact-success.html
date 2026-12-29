@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Message sent — Henry Meehan</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>body { background: #0a0a0a; color: #e8e8e8; font-family: 'Inter', sans-serif; }</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Message sent | Henry Meehan</title>
+<meta name="description" content="Message sent.">
+<meta property="og:title" content="Message sent | Henry Meehan"><meta property="og:description" content="Message sent."><meta property="og:type" content="website"><meta property="og:image" content="https://henrymeehan.netlify.app/img/henry-in-the-shop.jpg">
+<link rel="stylesheet" href="site.css">
 </head>
-<body style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;">
-  <p style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:#d4a853;margin-bottom:1rem;">✓ Sent</p>
-  <h1 style="font-size:2.5rem;font-weight:300;margin-bottom:1rem;">Message received.</h1>
-  <p style="color:#999;margin-bottom:2rem;">I'll be in touch.</p>
-  <a href="index.html" style="color:#d4a853;text-decoration:none;font-size:0.875rem;letter-spacing:0.1em;text-transform:uppercase;">← Back home</a>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="w"><a class="brand" href="index.html">Henry Meehan</a><button id="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"><a href="cnc.html">CNC</a><a href="gibson-frethaus.html">Guitars</a><a href="robots.html">Robots</a><a href="design.html">Design</a><a href="photography.html">Photography</a><a href="guiding.html">Fishing</a><a href="hookset.html">Hookset</a><a href="about.html">About</a><a href="contact.html" aria-current=page>Contact</a></nav></div></header>
+<main id="main"><div class="w band plain"><h1>Message sent</h1><p style="margin-top:18px">Thanks. I'll get back to you soon.</p><p><a href="index.html">Back to the home page</a></p></div></main>
+<footer class="dark"><div class="w"><a class="hello" href="contact.html">Say hello</a><nav aria-label="Footer"><a href="cnc.html">CNC</a><a href="gibson-frethaus.html">Guitars</a><a href="robots.html">Robots</a><a href="design.html">Design</a><a href="photography.html">Photography</a><a href="guiding.html">Fishing</a><a href="hookset.html">Hookset</a><a href="about.html">About</a></nav><p>© 2026 Henry Meehan</p></div></footer>
+<script src="site.js" defer></script>
+<script>{const b=document.getElementById('menu'),n=document.getElementById('nav');b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu'})}</script>
 </body>
 </html>
