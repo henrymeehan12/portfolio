@@ -18,7 +18,7 @@ for(const st of $$('.stage')){
   const show=k=>{k=Math.max(0,Math.min(im.length-1,k));r.value=k;im.forEach((e,i)=>{if(Math.abs(i-k)<2)e.loading='eager';e.classList.toggle('on',i===k);e.setAttribute('aria-hidden',i!==k)});
     cap.textContent=im[k].dataset.cap;n.textContent=`${k+1} of ${im.length}`;r.setAttribute('aria-valuetext',im[k].dataset.cap);p.disabled=k===0;q.disabled=k===im.length-1};
   r.addEventListener('input',()=>show(+r.value));p.addEventListener('click',()=>show(+r.value-1));q.addEventListener('click',()=>show(+r.value+1));
-  swipe($('.frames',st),d=>show(+r.value+d));st.classList.add('live');show(0);
+  swipe($('.frames',st),d=>show(+r.value+d));st.classList.add('live');show(+r.getAttribute('value'));
 }
 
 // drag across two photos
